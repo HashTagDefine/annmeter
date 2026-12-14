@@ -1,3 +1,4 @@
+from string import ascii_lowercase
 from flask import Flask, request, jsonify
 from thefuzz import fuzz
 
@@ -8,7 +9,7 @@ def annmeter():
     if request.method == 'POST':
         word = request.form.get("word")
         return f"""
-        <p> anncuracy: {fuzz.ratio('ann', word)}% </p>
+        <p> anncuracy: {fuzz.ratio('ann', ascii_lowercase(word))}% </p>
         <form method="GET" action="/">
         <button type="submit">back</button>
         </form>
