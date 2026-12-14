@@ -9,7 +9,7 @@ def annmeter():
     if request.method == 'POST':
         word = request.form.get("word")
         return f"""
-        <p> anncuracy: {fuzz.ratio('ann', ascii_lowercase(word))}% </p>
+        <p> anncuracy: {fuzz.ratio('ann', word.lower())}% </p>
         <form method="GET" action="/">
         <button type="submit">back</button>
         </form>
